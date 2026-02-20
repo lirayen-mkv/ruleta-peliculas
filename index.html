@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruleta de Películas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="left-panel">
+        <h1>🎬 Ruleta de Cine</h1>
+
+        <!-- SEARCH WITH AUTOCOMPLETE -->
+        <div class="search-wrap">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Buscar película (ej: Sherk)..." autocomplete="off">
+                <button id="searchBtn">🔍</button>
+            </div>
+            <ul id="suggestions" class="suggestions-list"></ul>
+        </div>
+
+        <div class="list-header">
+            <h3>Mi Lista (<span id="count">0</span>)</h3>
+            <button onclick="clearList()" class="text-btn">Borrar todo</button>
+        </div>
+        <ul id="movieList" class="scrollable-list"></ul>
+
+        <div class="file-controls">
+            <button id="exportBtn" class="secondary-btn">⬇️ Guardar JSON</button>
+            <button id="importBtn" class="secondary-btn">⬆️ Cargar JSON</button>
+            <input type="file" id="fileInput" accept=".json" style="display: none;">
+        </div>
+
+        <hr>
+
+        <div class="filters-section">
+            <div class="filter-row">
+                <span class="filter-label">🌐 Idioma</span>
+                <select id="langFilter">
+                    <option value="all">Todos los idiomas</option>
+                    <option value="es">🇪🇸 Español</option>
+                    <option value="en">🇺🇸 Inglés</option>
+                    <option value="other">👽 Otros idiomas</option>
+                </select>
+            </div>
+
+            <div class="filter-row">
+                <div class="duration-header">
+                    <span class="filter-label">⏱️ Duración máxima</span>
+                    <span id="durationLabel" class="duration-value">Sin límite</span>
+                </div>
+                <div class="slider-wrap">
+                    <input type="range" id="durationSlider" min="0" max="13" value="13" step="1">
+                    <div class="slider-ticks">
+                        <span>0</span>
+                        <span>30</span>
+                        <span>1h</span>
+                        <span>90</span>
+                        <span>2h</span>
+                        <span>2:30</span>
+                        <span>3h+</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="right-panel">
+
+        <!-- Columna izquierda: título + ruleta + botón -->
+        <div class="wheel-column">
+            <div class="right-header">
+                <h2 class="right-title">¿Qué veremos hoy?</h2>
+                <p class="right-subtitle">Agrega películas y gira la ruleta</p>
+            </div>
+            <div class="wheel-section">
+                <div class="wheel-container">
+                    <div class="wheel-pointer">▼</div>
+                    <canvas id="wheelCanvas" width="520" height="520"></canvas>
+                </div>
+                <button id="spinBtn" class="main-button">🎲 ¡GIRAR!</button>
+            </div>
+        </div>
+
+        <!-- Columna derecha: ficha técnica -->
+        <div class="result-column">
+            <div id="resultPanel" class="result-panel">
+                <div class="result-placeholder">
+                    <span class="ph-icon">🎬</span>
+                    <span>Aquí aparecerá<br>la película ganadora</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
